@@ -8,7 +8,6 @@
 
 
 var fs = require('fs');
-var nodeFs = require('node-fs');
 var path = require('path');
 var R = require('ramda');
 
@@ -174,9 +173,7 @@ module.exports = function(grunt) {
         }
 
         var createReportDirectoryIfNotExists = function() {
-            if (!fs.existsSync(options.output)) {
-                nodeFs.mkdirSync(path.dirname(options.output), parseInt('0777', 8), true);
-            }
+            fs.mkdirSync(path.dirname(options.output), { recursive: true });
         };
 
         createReportDirectoryIfNotExists();

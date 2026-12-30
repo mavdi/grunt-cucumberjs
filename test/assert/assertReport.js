@@ -10,7 +10,7 @@ module.exports = {
         var jsonFile = htmlFile + '.json';
 
         function assertJsonContents() {
-            var jsonOutput = require('../../' + jsonFile);
+            var jsonOutput = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
             var jsonOutputStringify = JSON.stringify(jsonOutput);
 
 
@@ -33,6 +33,14 @@ module.exports = {
             expect(jsonOutputStringify).to.contain('cells', 'data-table rows was not attached to report');
         }
         
-        return assertJsonContents();
+        // Scenarios with pending, undefined or skipped steps must not count as passed
+        function assertHtmlTotals() {
+            var html = fs.readFileSync(htmlFile, 'utf8');
+            expect(html).to.contain('Passed: ' + config.scenario.passed);
+            expect(html).to.contain('Failed: ' + config.scenario.failed);
+        }
+
+        assertJsonContents();
+        assertHtmlTotals();
     }
 };

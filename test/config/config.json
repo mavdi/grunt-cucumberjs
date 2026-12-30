@@ -1,5 +1,7 @@
 {
   "scenario": {
-    "totalScenarios": 9
+    "totalScenarios": 9,
+    "passed": 6,
+    "failed": 0
   }
 }

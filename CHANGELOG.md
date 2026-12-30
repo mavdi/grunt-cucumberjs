@@ -1,3 +1,11 @@
+### 2.0.3 (2026-12-30)
+
+* Security: update `cucumber-html-reporter` to 4.0.3, which no longer depends on the vulnerable `open@0.0.5` (GHSA-28xh-wpgr-7fm8, command injection). The version is pinned because 4.0.4 and 4.0.5 count scenarios with undefined steps as passed.
+* Fix step durations in the HTML report for Cucumber 1, which were a million times too long
+* HTML attachments (`text/html`) now appear in the report
+* Fix `package.json`, which was not valid JSON on master
+* `moment@2.5.1` is still installed through `cucumber-parallel`, which has no fixed release. 3.0.0 makes `cucumber-parallel` optional.
+
 ### 1.0.1 (2017-05-05)
 
 * Add `no-strict` option. Please visit ReadME for more info

@@ -15,7 +15,7 @@ module.exports = function(grunt) {
         output: 'test/report/features_report.html',
         debug: true,
         reportSuiteAsScenarios: true,
-        launchReport: true,
+        launchReport: false,
         metadata: {
             "App Version": "0.10.8",
             "Test Environment": "QA",
@@ -68,7 +68,7 @@ module.exports = function(grunt) {
         // Configuration to be run (and then tested).
         cucumberjs: {
             options: options,
-            src: ['test/features']
+            src: [grunt.option('slow') ? 'test/slow' : 'test/features']
         },
 
         jsbeautifier: {

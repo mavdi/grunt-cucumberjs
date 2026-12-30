@@ -1,7 +1,7 @@
 {
   "name": "grunt-cucumberjs",
   "description": "Generates documentation from Cucumber features",
-  "version": "2.0.2",
+  "version": "2.0.3",
   "homepage": "https://github.com/mavdi/grunt-cucumberjs",
   "author": {
     "name": "Mehdi Avdi",
@@ -39,12 +39,12 @@
     {
       "name": "John J. Barton",
       "email": "johnjbarton@johnjbarton.com",
-      "url": "https://github.com/johnjbarton",
+      "url": "https://github.com/johnjbarton"
     }
   ],
   "dependencies": {
     "chai": "^4.1.2",
-    "cucumber-html-reporter": "^4.0.3",
+    "cucumber-html-reporter": "4.0.3",
     "cucumber-parallel": "^2.0.3",
     "node-fs": "^0.1.7",
     "ramda": "^0.24.1"
@@ -72,7 +72,7 @@
     "node": ">= 0.8.0"
   },
   "scripts": {
-    "test": "npm run clean && grunt cucumberjs",
+    "test": "node test/run.js",
     "clean": "rm -rf test/report/*.html test/report/cucumber_report.json test/report/*.json test/report/screenshot"
   },
   "keywords": [

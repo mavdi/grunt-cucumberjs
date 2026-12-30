@@ -10,11 +10,24 @@ Grunt Cucumberjs
 If you haven't used [Grunt](http://gruntjs.com/) before, be sure to check out the [Getting Started](http://gruntjs.com/getting-started) guide, as it explains how to create a [Gruntfile](http://gruntjs.com/sample-gruntfile) as well as install and use Grunt plugins. Once you're familiar with that process, you may install this plugin with this command:
 
 ```shell
-npm install grunt-cucumberjs --save-dev
+npm install grunt-cucumberjs cucumber@2 --save-dev
+```
+
+To run in parallel with `executeParallel`, install `cucumber-parallel` too:
+
+```shell
+npm install cucumber-parallel@2 --save-dev
 ```
 
 ***Note:***
-1. Install grunt-cucumberjs@1.0.2 for cucumber version < Cucumber@2
+1. Needs Cucumber 2.3. If you use Cucumber 1 or 3, stay on grunt-cucumberjs@2.0.3. Cucumber 4 and later are not supported.
+2. Needs Node.js 10.12 or later.
+
+### Upgrading from 2.x to 3.0
+
+1. Add `cucumber` to your own `devDependencies` if it is not there yet. It used to be installed for you through `cucumber-parallel`.
+2. If you use `executeParallel`, add `cucumber-parallel@2` as well. It is no longer installed by default, because it depends on a version of `moment` with known vulnerabilities and has no fixed release.
+3. The task now fails when it cannot find Cucumber. Before, it logged an error and the build passed without running any tests.
 
 Once the plugin has been installed, it may be enabled inside your Gruntfile with this line of JavaScript:
 
@@ -150,7 +163,7 @@ A flag to enable Parallel execution.
   • By default or `--parallel features` runs features in parallel
 ```
 
-For more information visit [cucumber-parallel][8] module
+Needs `cucumber-parallel@2` in your project: `npm install cucumber-parallel@2 --save-dev`. For more information visit [cucumber-parallel][8] module
 
 
 #### options.failFast

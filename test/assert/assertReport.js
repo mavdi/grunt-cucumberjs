@@ -10,7 +10,7 @@ module.exports = {
         var jsonFile = htmlFile + '.json';
 
         function assertJsonContents() {
-            var jsonOutput = require('../../' + jsonFile);
+            var jsonOutput = JSON.parse(fs.readFileSync(jsonFile, 'utf8'));
             var jsonOutputStringify = JSON.stringify(jsonOutput);
 
 

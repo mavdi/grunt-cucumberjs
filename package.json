@@ -1,7 +1,7 @@
 {
   "name": "grunt-cucumberjs",
   "description": "Generates documentation from Cucumber features",
-  "version": "2.0.3",
+  "version": "3.0.0",
   "homepage": "https://github.com/mavdi/grunt-cucumberjs",
   "author": {
     "name": "Mehdi Avdi",
@@ -43,37 +43,22 @@
     }
   ],
   "dependencies": {
-    "chai": "^4.1.2",
     "cucumber-html-reporter": "4.0.3",
-    "cucumber-parallel": "^2.0.3",
-    "node-fs": "^0.1.7",
     "ramda": "^0.24.1"
   },
   "devDependencies": {
-    "cucumber": "^2.3.1",
-    "grunt": "^1.0.1",
-    "grunt-cli": "^1.2.0",
-    "grunt-contrib-clean": "^1.0.0",
-    "grunt-contrib-jshint": "^1.1.0",
-    "grunt-jsbeautifier": "^0.2.13"
+    "chai": "^4.5.0"
   },
   "bugs": {
     "url": "https://github.com/mavdi/grunt-cucumberjs/issues"
   },
   "license": "MIT",
-  "licenses": [
-    {
-      "type": "MIT",
-      "url": "https://github.com/mavdi/grunt-cucumberjs/blob/master/LICENSE-MIT"
-    }
-  ],
-  "main": "Gruntfile.js",
+  "main": "tasks/cucumber.js",
   "engines": {
-    "node": ">= 0.8.0"
+    "node": ">=10.12.0"
   },
   "scripts": {
-    "test": "node test/run.js",
-    "clean": "rm -rf test/report/*.html test/report/cucumber_report.json test/report/*.json test/report/screenshot"
+    "test": "node test/run.js"
   },
   "keywords": [
     "gruntplugin",
@@ -81,5 +66,20 @@
     "cucumberjs",
     "htmlreport",
     "parellel"
+  ],
+  "peerDependencies": {
+    "cucumber": "^2.3.1",
+    "cucumber-parallel": "^2.0.3"
+  },
+  "peerDependenciesMeta": {
+    "cucumber-parallel": {
+      "optional": true
+    }
+  },
+  "files": [
+    "lib",
+    "tasks",
+    "CHANGELOG.md",
+    "LICENSE-MIT"
   ]
 }

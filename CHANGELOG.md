@@ -1,3 +1,18 @@
+### 3.0.0 (2026-12-30)
+
+A default install no longer has any known vulnerabilities. See "Upgrading from 2.x to 3.0" in the README.
+
+* Breaking: `cucumber-parallel` is no longer installed by default. Add it to your project if you use `executeParallel`. It depends on `moment@2.5.1`, which has known vulnerabilities, and has no fixed release.
+* Breaking: `cucumber` 2.3 is now a peer dependency. If you use Cucumber 1 or 3, stay on 2.0.3.
+* Breaking: the task fails when Cucumber or `cucumber-parallel` is not installed. Before, the build passed without running any tests.
+* Breaking: the task fails when the Cucumber process is killed, for example when it runs out of memory
+* Breaking: needs Node.js 10.12 or later
+* Find Cucumber when a workspace installs it in a parent folder
+* Fix the `debugger` option, which did not work with Cucumber 2
+* Run on Windows with current Node.js versions, which refuse to start `.cmd` files directly
+* Remove `node-fs`, and stop installing `chai` for users
+* Remove a deprecated `Buffer` call that printed a warning on current Node.js versions
+
 ### 2.0.3 (2026-12-30)
 
 * Security: update `cucumber-html-reporter` to 4.0.3, which no longer depends on the vulnerable `open@0.0.5` (GHSA-28xh-wpgr-7fm8, command injection). The version is pinned because 4.0.4 and 4.0.5 count scenarios with undefined steps as passed.
